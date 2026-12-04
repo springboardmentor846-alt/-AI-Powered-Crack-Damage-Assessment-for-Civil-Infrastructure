@@ -20,8 +20,8 @@ InfraScan is a full-stack civil infrastructure inspection platform that detects 
   - **Infrastructure Assets & Map:** Registry of bridges, tunnels, dams, and highways with Leaflet geospatial mapping and condition status tracking.
   - **Inspections & Engineer Review:** Multi-step inspection creation, AI analysis viewer (Original Photo, Crack Bounding Boxes, Segmentation Mask, Attention Heatmap), and engineer sign-off (`Approved` / `Requires Reinspection`).
   - **Maintenance Work Orders:** Automated or manual work-order dispatch with priority filtering and CSV export.
-  - **Audit Reports:** Auto-compiled inspection reports with downloadable PDF (`reportlab`) and CSV exports.
-  - **Damage Analytics & Model Governance:** Live analytics computed from backend inspection/asset records, plus AI model version benchmarks.
+  - **Audit Reports & Analytics:** Auto-compiled inspection reports with A4 PDF (`matplotlib`) and CSV exports, live Damage Analytics charts, and AI Model Governance benchmarks.
+- **RAG + Live Database AI Chatbot:** Floating assistant (`InfraScan AI Bot`) combining platform documentation retrieval with live PostgreSQL queries across assets, inspections, crack measurements, work orders, and reports. Supports `GEMINI_API_KEY`, `GROQ_API_KEY`, or `OPENAI_API_KEY` (with automatic Gemini model discovery and zero-config `local-rag` fallback).
 - **Persistent Cloud Storage:** PostgreSQL (`DATABASE_URL`) with SQLite fallback for local development, plus database-backed media persistence (`media_files`) so uploaded photos, masks, heatmaps, and PDF reports survive ephemeral container restarts.
 
 ---
@@ -32,15 +32,15 @@ InfraScan is a full-stack civil infrastructure inspection platform that detects 
 infrascan/
 ├── frontend/                   # Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS
 │   ├── app/                    # Pages & same-origin /api/proxy/[...path] route
-│   ├── components/             # AnalysisView, AnalyticsView, Assets, Reports, Work Orders, Auth
+│   ├── components/             # AnalysisView, AnalyticsView, Assets, Reports, Work Orders, Auth, InfraScanChatbot
 │   └── lib/api/                # Typed API client & service layer
-├── backend/                    # FastAPI, SQLAlchemy, Pydantic, ReportLab
+├── backend/                    # FastAPI, SQLAlchemy, Pydantic, Matplotlib PDF
 │   ├── app/
-│   │   ├── api/v1/             # auth, assets, inspections, maintenance, models, reports, notifications, preferences
+│   │   ├── api/v1/             # auth, assets, inspections, maintenance, models, reports, notifications, preferences, chat
 │   │   ├── core/               # Config (CORS, JWT, DATABASE_URL, UPLOAD_DIR) & security
-│   │   ├── db/                 # SQLAlchemy engine/session & seed initialization
+│   │   ├── db/                 # SQLAlchemy engine/session, auto-migrations & seed initialization
 │   │   ├── models/             # ORM models (User, Asset, Inspection, MaintenanceWorkOrder, InspectionReport, MediaFile, etc.)
-│   │   └── services/           # AI pipeline bridge, preprocessing, PDF generator, DB media storage
+│   │   └── services/           # AI pipeline bridge, preprocessing, PDF generator, DB media storage, RAG agent
 │   └── tests/                  # FastAPI API tests & sample concrete images
 ├── ai-model/                   # Computer vision & crack geometry package (infrascan_ai)
 │   ├── infrascan_ai/           # yolo_bridge, geometry, pipeline, severity, priority, progression, visualization
@@ -123,6 +123,7 @@ To deploy:
 1. Push your branch to GitHub.
 2. In the [Render Dashboard](https://dashboard.render.com/blueprints), create or **Manual sync** the Blueprint from `render.yaml`.
 3. Ensure `NEXT_PUBLIC_API_URL` on `infrascan-frontend` points to your `infrascan-backend` service host/URL.
+4. *(Optional)* Add `GEMINI_API_KEY`, `GROQ_API_KEY`, or `OPENAI_API_KEY` to `infrascan-backend` → **Environment** to enable LLM synthesis in the RAG chatbot (otherwise it runs in `local-rag` mode).
 
 ---
 
@@ -149,6 +150,7 @@ The database seeds default engineering accounts on first startup:
 - `POST /api/v1/inspections/{id}/review` — Submit civil engineer sign-off
 - `GET, POST /api/v1/work-orders` — Manage maintenance work orders & CSV export
 - `GET /api/v1/reports` & `GET /api/v1/reports/{id}/download` — View & download official PDF/CSV audit reports
+- `POST /api/v1/chat` — RAG + Live Database AI Assistant (`{ query, history }`)
 
 ---
 
