@@ -113,7 +113,7 @@ AI-InfraScan Project/
 
 ## Author
 
-**Pallavi** — [GitHub: PallaviPR2004](https://github.com/PallaviPR2004) *(Feel free to add your degree/university here!)*
+**Pallavi** — [GitHub: PallaviPR2004](https://github.com/PallaviPR2004) 
 
 Designed and built the complete project: AI models, backend, frontend and deployment.
 
