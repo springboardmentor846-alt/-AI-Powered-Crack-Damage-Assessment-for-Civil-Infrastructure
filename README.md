@@ -3,62 +3,72 @@
 ## How to Run
 
 ### Step 1 — Install backend dependencies (once)
-```bash
+
+```
 cd infrascan-frontend\infrascan-backend
 pip install -r requirements.txt
+
 ```
 
 ### Step 2 — Start the backend
+
 Double-click `start-backend.bat` or run:
-```bash
+
+```
 cd infrascan-frontend\infrascan-backend
 python app.py
+
 ```
+
 Backend runs at `http://localhost:5000`
 
 ### Step 3 — Start the frontend
+
 Double-click `start-frontend.bat` or run:
-```bash
+
+```
 cd infrascan-frontend
 npm install
 npm run dev
+
 ```
+
 Frontend runs at `http://localhost:5173`
 
----
-
 ## Train the AI Model (optional — improves accuracy)
+
 Double-click `train-model.bat` or run:
-```bash
+
+```
 cd infrascan-frontend\ai-model
 python train.py
-```
-- Uses 63 train images in `datasets/crack-seg/images/train/`
-- Saves best model to `runs/infrascan-crack-model/weights/best.pt`
-- Backend auto-loads the trained model once it exists
 
----
+```
+
+* Uses 63 train images in `datasets/crack-seg/images/train/`
+
+* Saves best model to `runs/infrascan-crack-model/weights/best.pt`
+
+* Backend auto-loads the trained model once it exists
 
 ## API Endpoints (port 5000)
 
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `GET` | `/api/health` | Health check |
-| `POST` | `/api/register` | Register `{name, email, password}` |
-| `POST` | `/api/login` | Login `{email, password}` |
-| `GET` | `/api/inspections` | List all inspections |
-| `POST` | `/api/inspections` | Create + AI-analyze (multipart: `structure_name`, `structure_type`, `location`, `latitude`, `longitude`, `image`) |
-| `GET` | `/api/inspections/<id>` | Get single inspection |
-| `DELETE` | `/api/inspections/<id>` | Delete inspection |
-| `POST` | `/api/analyze` | Standalone AI analysis (multipart: `image`) |
-| `GET` | `/uploads/<file>` | Serve original images |
-| `GET` | `/results/<file>` | Serve AI-annotated images |
-
----
+| Method | Endpoint | Description | 
+| ----- | ----- | ----- | 
+| `GET` | `/api/health` | Health check | 
+| `POST` | `/api/register` | Register `{name, email, password}` | 
+| `POST` | `/api/login` | Login `{email, password}` | 
+| `GET` | `/api/inspections` | List all inspections | 
+| `POST` | `/api/inspections` | Create + AI-analyze (multipart: `structure_name`, `structure_type`, `location`, `latitude`, `longitude`, `image`) | 
+| `GET` | `/api/inspections/<id>` | Get single inspection | 
+| `DELETE` | `/api/inspections/<id>` | Delete inspection | 
+| `POST` | `/api/analyze` | Standalone AI analysis (multipart: `image`) | 
+| `GET` | `/uploads/<file>` | Serve original images | 
+| `GET` | `/results/<file>` | Serve AI-annotated images | 
 
 ## Project Structure
 
-```text
+```
 AI-InfraScan Project/
 ├── start-backend.bat        ← Run backend
 ├── start-frontend.bat       ← Run frontend
@@ -82,41 +92,33 @@ AI-InfraScan Project/
         ├── database.py       ← SQLite schema
         ├── ai_analyzer.py    ← YOLOv8 inference module
         └── requirements.txt
-```
 
----
+```
 
 ## Features
 
-- **AI crack detection** — YOLOv8 segmentation, severity (Low/Medium/High), damage %, confidence score
-- **Click any row** in the inspection table to view original + AI-annotated images side by side
-- **Dashboard** — Overview, Inspections, Structures, Map, Reports, CSV export
-- **Auth** — Register/login backed by SQLite; falls back to localStorage if backend is offline
-- **Location picker** — Interactive Leaflet map, GPS detection, Nominatim search
-- **Offline mode** — Full demo with hardcoded data if backend is not running
+* **AI crack detection** — YOLOv8 segmentation, severity (Low/Medium/High), damage %, confidence score
+
+* **Click any row** in the inspection table to view original + AI-annotated images side by side
+
+* **Dashboard** — Overview, Inspections, Structures, Map, Reports, CSV export
+
+* **Auth** — Register/login backed by SQLite; falls back to localStorage if backend is offline
+
+* **Location picker** — Interactive Leaflet map, GPS detection, Nominatim search
+
+* **Offline mode** — Full demo with hardcoded data if backend is not running
+
+---
+
+## Author
+
+**Pallavi** — [GitHub: PallaviPR2004](https://github.com/PallaviPR2004) *(Feel free to add your degree/university here!)*
+
+Designed and built the complete project: AI models, backend, frontend and deployment.
 
 ---
 
 ## License
 
-MIT License
-
-Copyright (c) 2026 Pallavi
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
